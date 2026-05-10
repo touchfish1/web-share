@@ -12,7 +12,7 @@ type MessageItem = ChatMessage | SystemMessage | { type: 'file-notice'; file: Fi
 
 function generateDefaultName(): string {
   const hostname = window.location.hostname;
-  const rand = crypto.randomUUID().slice(0, 4);
+  const rand = Math.random().toString(36).slice(2, 6);
   return `${hostname}-${rand}`;
 }
 
