@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAN Share</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-left">
+        <span class="logo">📡</span>
+        <div>
+          <h1>LAN Share</h1>
+          <div class="server-url" id="serverUrl">连接中...</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="user-count" id="userCount">👤 0 人在线</div>
+        <button class="btn-icon" id="btnFiles" title="文件列表">📁</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- User Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-title">在线用户</div>
+        <div id="userList"></div>
+        <div class="sidebar-footer">
+          <input type="text" id="nameInput" placeholder="输入昵称..." maxlength="16">
+          <button id="nameBtn">修改</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <section id="content">
+        <!-- Chat Area -->
+        <div id="chatArea" id="messages">
+          <div class="welcome-msg">
+            <h2>📡 LAN Share</h2>
+            <p>欢迎！你可以在此聊天和分享文件。</p>
+            <p class="hint">💡 在上方输入昵称，然后开始聊天吧</p>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div id="inputArea">
+          <label class="upload-btn" title="上传文件">
+            <span>📎</span>
+            <input type="file" id="fileInput" multiple>
+          </label>
+          <input type="text" id="messageInput" placeholder="输入消息..." maxlength="500">
+          <button id="sendBtn">发送</button>
+        </div>
+      </section>
+
+      <!-- File Panel -->
+      <aside id="filePanel" class="hidden">
+        <div class="panel-header">
+          <span>📁 共享文件</span>
+          <button id="closeFilePanel">✕</button>
+        </div>
+        <div id="fileList"></div>
+        <div class="file-upload-area">
+          <label class="file-upload-label">
+            📤 点击选择文件上传
+            <input type="file" id="fileInputPanel" multiple hidden>
+          </label>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
